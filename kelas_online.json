@@ -1,0 +1,32 @@
+{
+  "daftar_kelas": [
+    {
+      "kategori": "Webinar Eksklusif",
+      "judul": "Diet Sehat Tanpa Tersiksa",
+      "deskripsi": "Pelajari cara menurunkan berat badan dengan pola makan tetap enak dan mengenyangkan. Pendekatan berbasis sains untuk hidup lebih ringan dan bugar.",
+      "harga": "Rp 150.000",
+      "gambar": "webinar.png"
+    },
+    {
+      "kategori": "Masterclass",
+      "judul": "Meal Prep 101 untuk Profesional",
+      "deskripsi": "Teknik menyiapkan menu sehat mingguan hanya dalam 2 jam. Solusi cerdas bagi kamu yang sibuk namun tetap ingin menjaga asupan nutrisi berkualitas.",
+      "harga": "Rp 250.000",
+      "gambar": "meal-prep.png"
+    },
+    {
+      "kategori": "Workshop Intensif",
+      "judul": "Mastering Nutrisi untuk Pemula",
+      "deskripsi": "Kurikulum mendalam tentang makronutrisi dan mikronutrisi. Ubah cara pandangmu terhadap makanan dan jadilah ahli nutrisi untuk dirimu sendiri.",
+      "harga": "Rp 350.000",
+      "gambar": "nutrisi.png"
+    },
+    {
+      "kategori": "Program 30 Hari",
+      "judul": "Detoks Gula: Bebas Kecanduan",
+      "deskripsi": "Program terstruktur selama satu bulan untuk mengatur ulang sensitivitas lidah terhadap rasa manis dan memperbaiki metabolisme tubuh Anda dari dalam.",
+      "harga": "Rp 299.000",
+      "gambar": "detoks-gula.png"
+    }
+  ]
+}

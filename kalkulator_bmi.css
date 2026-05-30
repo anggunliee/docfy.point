@@ -1,0 +1,520 @@
+/* ==========================================================================
+   1. RESET & SETUP VARIABEL MODERN
+   ========================================================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+:root {
+    --primary-dark: #0A5C5A;     /* Deep Teal */
+    --primary-light: #2EC4B6;    /* Light Mint */
+    --bg-base: #F4F8F8;          /* Soft Teal-White */
+    --card-surface: rgba(255, 255, 255, 0.85); 
+    --text-main: #1E293B;
+    --text-muted: #64748B;
+    --shadow-premium: 0 20px 40px rgba(10, 92, 90, 0.08);
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body {
+    background-color: var(--bg-base);
+    color: var(--text-main);
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* DEKORASI BACKGROUND GLOW AMBIENT */
+body::before, body::after {
+    content: '';
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    z-index: -1;
+    filter: blur(140px);
+    opacity: 0.5;
+}
+body::before {
+    top: -100px;
+    right: -100px;
+    background: radial-gradient(circle, var(--primary-light) 0%, transparent 70%);
+}
+body::after {
+    bottom: -100px;
+    left: -100px;
+    background: radial-gradient(circle, var(--primary-dark) 0%, transparent 70%);
+}
+
+/* ==========================================================================
+   2. NAVBAR STYLES (KONSISTEN DENGAN PAGE LAIN)
+   ========================================================================= */
+.navbar {
+    background-color: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(10, 92, 90, 0.08);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1.2rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--primary-dark);
+    text-decoration: none;
+}
+
+.logo span { color: var(--primary-light); }
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: var(--transition-smooth);
+}
+
+.nav-links a:hover, .nav-links a.active {
+    color: var(--primary-dark);
+    font-weight: 700;
+}
+
+.btn-nav-cta {
+    text-decoration: none;
+    background: linear-gradient(135deg, var(--primary-dark) 0%, #157A77 100%);
+    color: #FFFFFF;
+    padding: 0.6rem 1.4rem;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    box-shadow: 0 4px 15px rgba(10, 92, 90, 0.15);
+}
+
+/* ==========================================================================
+   3. STRUKTUR UTAMA UTAMA & HEADER
+   ========================================================================= */
+.bmi-wrapper {
+    max-width: 1150px;
+    margin: 3rem auto;
+    padding: 0 2rem;
+}
+
+.bmi-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.badge-fit {
+    background-color: rgba(46, 196, 182, 0.12);
+    color: var(--primary-dark);
+    padding: 0.4rem 1.2rem;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    display: inline-block;
+    margin-bottom: 1rem;
+}
+
+.bmi-header h1 {
+    font-size: 2.8rem;
+    color: var(--text-main);
+    font-weight: 800;
+}
+
+.bmi-header h1 span {
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-light) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.bmi-header p {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    margin-top: 0.5rem;
+}
+
+.bmi-container {
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    gap: 2.5rem;
+    align-items: start;
+}
+
+/* ==========================================================================
+   4. FORM KARTU INPUT SISI KIRI
+   ========================================================================= */
+.bmi-form-box {
+    background: var(--card-surface);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    padding: 2.5rem;
+    border-radius: 30px;
+    box-shadow: var(--shadow-premium);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.form-title-group {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 2rem;
+}
+
+.icon-title { font-size: 1.5rem; }
+
+.bmi-form-box h3 {
+    color: var(--primary-dark);
+    font-size: 1.4rem;
+    font-weight: 800;
+}
+
+label {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-bottom: 0.6rem;
+    color: var(--text-main);
+}
+
+/* PILIHAN GENDER CARD INTERAKTIF */
+.gender-selection {
+    display: flex;
+    gap: 1.2rem;
+    margin-bottom: 1.5rem;
+}
+
+.gender-option {
+    flex: 1;
+    cursor: pointer;
+}
+
+.gender-option input { display: none; }
+
+.gender-card {
+    background: #FFFFFF;
+    border: 2px solid #E2E8F0;
+    padding: 1.2rem;
+    border-radius: 20px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    transition: var(--transition-smooth);
+}
+
+.gender-icon { font-size: 1.8rem; }
+
+.gender-option:hover .gender-card {
+    border-color: rgba(46, 196, 182, 0.4);
+    transform: translateY(-2px);
+}
+
+.gender-option input:checked + .gender-card {
+    background: linear-gradient(135deg, #FFFFFF 0%, rgba(46, 196, 182, 0.08) 100%);
+    border-color: var(--primary-light);
+    color: var(--primary-dark);
+    font-weight: 800;
+    box-shadow: 0 10px 20px rgba(46, 196, 182, 0.1);
+}
+
+/* ELEMEN INPUT & UNIT TAG */
+.input-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2rem;
+}
+
+.input-item { margin-bottom: 1.5rem; }
+
+.input-with-unit {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-with-unit input {
+    width: 100%;
+    padding: 1rem 3.5rem 1rem 1.2rem;
+    border: 1.5px solid #E2E8F0;
+    border-radius: 16px;
+    outline: none;
+    font-size: 1rem;
+    font-weight: 600;
+    background-color: #FFFFFF;
+    transition: var(--transition-smooth);
+}
+
+.input-with-unit input:focus {
+    border-color: var(--primary-light);
+    box-shadow: 0 0 0 4px rgba(46, 196, 182, 0.12);
+}
+
+.unit-tag {
+    position: absolute;
+    right: 1.2rem;
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: var(--primary-dark);
+    background: rgba(10, 92, 90, 0.06);
+    padding: 0.2rem 0.6rem;
+    border-radius: 8px;
+}
+
+/* SELECT CUSTOM */
+.select-custom-wrapper { position: relative; }
+
+.select-custom-wrapper select {
+    width: 100%;
+    padding: 1rem 1.2rem;
+    border: 1.5px solid #E2E8F0;
+    border-radius: 16px;
+    outline: none;
+    font-size: 0.95rem;
+    font-weight: 600;
+    background-color: #FFFFFF;
+    cursor: pointer;
+    appearance: none;
+    transition: var(--transition-smooth);
+}
+
+.select-custom-wrapper select:focus {
+    border-color: var(--primary-light);
+}
+
+/* TOMBOL HITUNG */
+.btn-hitung {
+    width: 100%;
+    background: linear-gradient(135deg, var(--primary-dark) 0%, #157A77 100%);
+    color: #FFFFFF;
+    border: none;
+    padding: 1.2rem;
+    border-radius: 20px;
+    font-weight: 800;
+    font-size: 1.1rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    box-shadow: 0 10px 25px rgba(10, 92, 90, 0.2);
+    transition: var(--transition-smooth);
+    margin-top: 1rem;
+}
+
+.btn-hitung:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px rgba(10, 92, 90, 0.3);
+}
+
+.btn-arrow { font-size: 1.2rem; }
+
+/* ==========================================================================
+   5. PANEL HASIL & PANEL PLACEHOLDER SISI KANAN
+   ========================================================================= */
+.bmi-result-box {
+    background: linear-gradient(135deg, var(--primary-dark) 0%, #12605E 100%);
+    color: #FFFFFF;
+    padding: 3rem 2.5rem;
+    border-radius: 30px;
+    min-height: 560px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-shadow: 0 25px 50px rgba(10, 92, 90, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+/* TAMPILAN JIKA MASIH KOSONG (PLACEHOLDER) */
+.bmi-result-box.placeholder {
+    background: #FFFFFF;
+    color: var(--text-muted);
+    border: 2.5px dashed #CBD5E1;
+    box-shadow: none;
+}
+
+.placeholder-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 1rem;
+}
+
+.placeholder-content h4 {
+    color: var(--text-main);
+    font-size: 1.3rem;
+    font-weight: 800;
+    margin-bottom: 0.6rem;
+}
+
+.placeholder-content p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+/* ANIMASI PULSE RING PADA ICON */
+.animated-icon-box {
+    position: relative;
+    width: 90px;
+    height: 90px;
+    margin-bottom: 2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.icon-inside {
+    font-size: 3.5rem;
+    z-index: 2;
+}
+
+.pulse-ring {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(46, 196, 182, 0.15);
+    border-radius: 50%;
+    animation: denyutEfek 2s infinite ease-in-out;
+    z-index: 1;
+}
+
+@keyframes denyutEfek {
+    0% { transform: scale(0.9); opacity: 1; }
+    50% { transform: scale(1.3); opacity: 0.4; }
+    100% { transform: scale(1.6); opacity: 0; }
+}
+
+/* KARTU DI DALAM BOX HASIL */
+.result-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+}
+
+.badge-status-result {
+    background: rgba(255, 255, 255, 0.15);
+    padding: 0.4rem 1.2rem;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+}
+
+.bmi-score { text-align: center; margin-bottom: 2rem; }
+
+.bmi-score h2 {
+    font-size: 4.5rem;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.bmi-score p {
+    font-size: 1.1rem;
+    font-weight: 800;
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    display: inline-block;
+    padding: 0.4rem 1.4rem;
+    border-radius: 50px;
+    margin-top: 0.8rem;
+    box-shadow: 0 5px 15px rgba(46, 196, 182, 0.2);
+}
+
+/* BOX KALORI EMAS */
+.calorie-info-box {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    width: 100%;
+    padding: 1.2rem;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    text-align: left;
+}
+
+.icon-fire { font-size: 2.2rem; }
+.calorie-info-box p { font-size: 0.85rem; opacity: 0.8; }
+.calorie-info-box h4 { font-size: 1.8rem; font-weight: 800; color: #FFD700; } /* Gold Color */
+
+/* WADAH SARAN MEDIS PERSONAL */
+.advice-box {
+    background: #FFFFFF;
+    color: var(--text-main);
+    padding: 1.5rem;
+    border-radius: 24px;
+    text-align: left;
+    margin-bottom: 2rem;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+}
+
+.doctor-badge-mini {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.doc-emoji { font-size: 1.1rem; }
+
+.advice-box h5 {
+    color: var(--primary-dark);
+    font-size: 0.95rem;
+    font-weight: 800;
+}
+
+.advice-box p {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--text-main);
+}
+
+/* TOMBOL HITUNG ULANG */
+.btn-ulang {
+    width: 100%;
+    background: #FFFFFF;
+    color: var(--primary-dark);
+    border: none;
+    padding: 1rem;
+    border-radius: 16px;
+    font-weight: 800;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.btn-ulang:hover {
+    background: var(--primary-light);
+    color: #FFFFFF;
+}
+
+/* UTILITY KELAS */
+.hidden { display: none !important; }

@@ -1,0 +1,453 @@
+/* ==========================================================================
+   1. RESET & VARIABLE WARNA PREMIUM
+   ========================================================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+:root {
+    --primary-dark: #0A5C5A;     /* Deep Teal */
+    --primary-light: #2EC4B6;    /* Light Mint */
+    --bg-base: #F4F8F8;          /* Soft Teal-White */
+    --card-surface: rgba(255, 255, 255, 0.85); 
+    --text-main: #1E293B;
+    --text-muted: #64748B;
+    --shadow-premium: 0 20px 50px rgba(10, 92, 90, 0.12);
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body {
+    background-color: var(--bg-base);
+    color: var(--text-main);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden; /* Mengunci halaman utama agar tidak double scrollbar */
+}
+
+/* DEKORASI BACKGROUND GLOW */
+body::before, body::after {
+    content: '';
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    z-index: -1;
+    filter: blur(120px);
+    opacity: 0.6;
+}
+body::before {
+    top: -100px;
+    right: -100px;
+    background: radial-gradient(circle, var(--primary-light) 0%, transparent 70%);
+}
+body::after {
+    bottom: -100px;
+    left: -100px;
+    background: radial-gradient(circle, var(--primary-dark) 0%, transparent 70%);
+}
+
+/* ==========================================================================
+   2. NAVBAR STYLES
+   ========================================================================= */
+.navbar {
+    background-color: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(10, 92, 90, 0.08);
+    width: 100%;
+    flex-shrink: 0;
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1.2rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--primary-dark);
+    text-decoration: none;
+}
+
+.logo span {
+    color: var(--primary-light);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: var(--transition-smooth);
+}
+
+.nav-links a:hover, .nav-links a.active {
+    color: var(--primary-dark);
+    font-weight: 700;
+}
+
+.btn-nav-cta {
+    text-decoration: none;
+    background: linear-gradient(135deg, var(--primary-dark) 0%, #157A77 100%);
+    color: #FFFFFF;
+    padding: 0.6rem 1.4rem;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    box-shadow: 0 4px 15px rgba(10, 92, 90, 0.15);
+}
+
+/* ==========================================================================
+   3. CONTAINER UTAMA (FIX PAS LAYAR)
+   ========================================================================= */
+.chat-wrapper {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1.5rem 2rem; 
+    overflow: hidden;
+}
+
+.chat-container {
+    width: 100%;
+    max-width: 1150px;
+    height: 100%; 
+    background: var(--card-surface);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 30px;
+    box-shadow: var(--shadow-premium);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    overflow: hidden; 
+}
+
+/* ==========================================================================
+   4. SIDEBAR DAFTAR KONSULTAN (SISI KIRI)
+   ========================================================================= */
+.chat-sidebar {
+    border-right: 1px solid rgba(10, 92, 90, 0.08);
+    display: flex;
+    flex-direction: column;
+    background-color: rgba(255, 255, 255, 0.4);
+    height: 100%;
+}
+
+.sidebar-header {
+    padding: 1.8rem 1.5rem;
+    background: rgba(255, 255, 255, 0.5);
+    border-bottom: 1px solid rgba(10, 92, 90, 0.06);
+    flex-shrink: 0;
+}
+
+.sidebar-header h3 {
+    color: var(--primary-dark);
+    font-size: 1.2rem;
+    font-weight: 800;
+}
+
+.sidebar-header p {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    margin-top: 0.2rem;
+}
+
+.konsultan-list-container {
+    flex: 1;
+    overflow-y: auto; 
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.dokter-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    border-radius: 20px;
+    cursor: pointer;
+    background-color: rgba(255, 255, 255, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    transition: var(--transition-smooth);
+}
+
+.dokter-item:hover {
+    transform: translateY(-2px);
+    background-color: #FFFFFF;
+    box-shadow: 0 8px 20px rgba(10, 92, 90, 0.06);
+    border-color: rgba(46, 196, 182, 0.3);
+}
+
+.dokter-item.active {
+    background: linear-gradient(135deg, #FFFFFF 0%, rgba(46, 196, 182, 0.08) 100%);
+    border: 1.5px solid var(--primary-light);
+    box-shadow: 0 10px 25px rgba(46, 196, 182, 0.1);
+}
+
+.avatar-circle {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary-dark) 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.2rem;
+    box-shadow: 0 4px 12px rgba(10, 92, 90, 0.15);
+}
+
+.dokter-info h4 {
+    font-size: 0.95rem;
+    color: var(--text-main);
+    font-weight: 700;
+}
+
+.dokter-info p {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-top: 0.1rem;
+}
+
+/* ==========================================================================
+   5. RUANG CHAT ROOM (SISI KANAN)
+   ========================================================================= */
+.chat-room {
+    display: flex;
+    flex-direction: column;
+    background-color: rgba(255, 255, 255, 0.2);
+    height: 100%; 
+    overflow: hidden;
+}
+
+.chat-header {
+    padding: 1.2rem 2rem;
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(10, 92, 90, 0.06);
+    flex-shrink: 0;
+}
+
+.active-user-info {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.profile-placeholder-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: rgba(46, 196, 182, 0.15);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.3rem;
+}
+
+.chat-header h3 {
+    font-size: 1.05rem;
+    color: var(--primary-dark);
+    font-weight: 800;
+}
+
+.chat-header p {
+    font-size: 0.8rem;
+    color: #10B981;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.chat-header p::before {
+    content: '';
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    background-color: #10B981;
+    border-radius: 50%;
+}
+
+/* KUNCI UTAMA JALUR SCROLL AREA PESAN */
+.chat-messages {
+    flex: 1;              
+    overflow-y: auto;     
+    padding: 2rem;
+    background-color: rgba(248, 250, 252, 0.4);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.chat-welcome-message {
+    margin: auto;
+    text-align: center;
+    max-width: 480px;
+    background: #FFFFFF;
+    padding: 2.5rem 2rem;
+    border-radius: 28px;
+    box-shadow: 0 15px 35px rgba(10, 92, 90, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.doctor-photo-box {
+    width: 100px;
+    height: 100px;
+    border-radius: 30px;
+    background: linear-gradient(135deg, rgba(46, 196, 182, 0.2) 0%, rgba(10, 92, 90, 0.2) 100%);
+    margin-bottom: 1.2rem;
+    border: 3px solid #FFFFFF;
+    box-shadow: 0 8px 20px rgba(10, 92, 90, 0.1);
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.doctor-photo-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.chat-welcome-message h3 {
+    color: var(--text-main);
+    font-size: 1.2rem;
+    font-weight: 600;
+    line-height: 1.4;
+    margin-bottom: 0.6rem;
+}
+
+.chat-welcome-message h3 span {
+    font-size: 1.45rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-light) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.chat-welcome-message p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+/* GELEMBUNG CHAT ASIMETRIS MODERN */
+.msg-bubble {
+    max-width: 70%;
+    padding: 1rem 1.3rem;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.msg-user {
+    background: linear-gradient(135deg, var(--primary-dark) 0%, #116A68 100%);
+    color: #FFFFFF;
+    align-self: flex-end;
+    border-radius: 20px 20px 4px 20px;
+    box-shadow: 0 6px 20px rgba(10, 92, 90, 0.15);
+}
+
+.msg-bot {
+    background-color: #FFFFFF;
+    color: var(--text-main);
+    align-self: flex-start;
+    border-radius: 20px 20px 20px 4px;
+    border: 1px solid rgba(10, 92, 90, 0.05);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.03);
+}
+
+/* ==========================================================================
+   6. AREA KOLOM INPUT (KUNCI DI BAWAH LAYAR)
+   ========================================================================= */
+.chat-input-area {
+    padding: 1.2rem 2rem;
+    background-color: #FFFFFF;
+    border-top: 1px solid rgba(10, 92, 90, 0.06);
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    flex-shrink: 0; 
+}
+
+.chat-input-area input {
+    flex: 1;
+    border: 1.5px solid rgba(10, 92, 90, 0.1);
+    padding: 1rem 1.5rem;
+    border-radius: 18px;
+    font-size: 0.95rem;
+    outline: none;
+    background-color: #F8FAFC;
+    transition: var(--transition-smooth);
+}
+
+.chat-input-area input:focus {
+    border-color: var(--primary-light);
+    background-color: #FFFFFF;
+    box-shadow: 0 0 0 4px rgba(46, 196, 182, 0.12);
+}
+
+.chat-input-area input:disabled {
+    background-color: #F1F5F5;
+    cursor: not-allowed;
+}
+
+.btn-send-message {
+    background: linear-gradient(135deg, var(--primary-dark) 0%, #157A77 100%);
+    color: #FFFFFF;
+    border: none;
+    height: 48px;
+    padding: 0 1.8rem;
+    border-radius: 16px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(10, 92, 90, 0.15);
+    transition: var(--transition-smooth);
+}
+
+.btn-send-message:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(10, 92, 90, 0.25);
+}
+
+.btn-send-message:disabled {
+    background: #CBD5E1;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+/* SCROLLBAR STYLE */
+::-webkit-scrollbar {
+    width: 6px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: rgba(10, 92, 90, 0.1);
+    border-radius: 10px;
+}

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Konsultasi Gizi - Docfy.point</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="konsultasi_gizi.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">Docfy<span>.point</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="konsultasi_gizi.html" class="active">Konsultasi Gizi</a></li>
+                <li><a href="kalkulator_bmi.html">Kalkulator BMI</a></li>
+                <li><a href="artikel_gizi.html">Artikel</a></li>
+                <li><a href="kelas_online.html">Kelas Online</a></li>
+                <li><a href="kontak.html">Kontak</a></li>
+            </ul>
+            <a href="konsultasi_gizi.html" class="btn-nav-cta">Mulai Konsultasi</a>
+        </div>
+    </nav>
+
+    <main class="chat-wrapper">
+        <div class="chat-container">
+            
+            <aside class="chat-sidebar">
+                <div class="sidebar-header">
+                    <h3>Konsultan Aktif</h3>
+                    <p>Docfy.point Tim Medis</p>
+                </div>
+                <div id="list-konsultan" class="konsultan-list-container">
+                    <p class="loading-text">Memuat daftar konsultan...</p>
+                </div>
+            </aside>
+
+            <section class="chat-room">
+                
+                <div id="chat-header-active" class="chat-header">
+                    <div class="active-user-info">
+                        <div class="profile-placeholder-avatar">👩‍⚕️</div>
+                        <div>
+                            <h3 id="active-name">Pilih Konsultan</h3>
+                            <p id="active-status">Silakan pilih konsultan gizi di sebelah kiri</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="chat-messages-box" class="chat-messages">
+                   <div class="chat-welcome-message">
+    <div class="doctor-photo-box">
+        <img src="dokter-anggun.png" alt="dr. Anggun Prasetya Azzahra, Sp.GK" onerror="this.style.display='none'; document.getElementById('placeholder-icon').style.display='block';">
+        <span id="placeholder-icon" class="photo-placeholder-text" style="display: none;">👩‍⚕️</span>
+    </div>
+    <h3>Konsultasi Bersama<br><span>dr. Anggun Prasetya Azzahra, Sp.GK</span></h3>
+    <p>Selamat datang di layanan konsultasi gizi eksklusif Docfy.point. Klik profil dokter di sebelah kiri untuk mengaktifkan ruang obrolan, lalu tanyakan apa saja seputar pola makan sehat, produk penunjang diet, atau nutrisi harian Anda.</p>
+</div>
+                </div>
+
+                <form id="chat-input-form" class="chat-input-area">
+                    <input type="text" id="input-message" placeholder="Ketik pertanyaan Anda seputar gizi di sini..." disabled autocomplete="off">
+                    <button type="submit" id="btn-send" class="btn-send-message" disabled>Kirim</button>
+                </form>
+
+            </section>
+
+        </div>
+    </main>
+
+    <script src="konsultasi_gizi.js"></script>
+</body>
+</html>

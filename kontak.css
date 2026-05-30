@@ -1,0 +1,69 @@
+/* ==========================================================================
+   1. NAVBAR (SAMA DENGAN HALAMAN LAIN)
+   ========================================================================= */
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+body { background-color: #FDFDFC; color: #1E293B; line-height: 1.6; }
+
+.navbar { 
+    background: rgba(255, 255, 255, 0.95); 
+    backdrop-filter: blur(15px); 
+    padding: 1.2rem 0; 
+    position: sticky; 
+    top: 0; 
+    z-index: 1000; 
+    border-bottom: 1px solid #E2E8F0; 
+}
+.nav-container { max-width: 1100px; margin: 0 auto; padding: 0 2rem; display: flex; justify-content: space-between; align-items: center; }
+.logo { font-size: 1.6rem; font-weight: 800; color: #0A5C5A; text-decoration: none; }
+.logo span { color: #2EC4B6; }
+.nav-links { display: flex; list-style: none; gap: 2rem; }
+.nav-links a { text-decoration: none; color: #64748B; font-weight: 500; font-size: 0.95rem; }
+.nav-links a.active { color: #0A5C5A; font-weight: 700; }
+.btn-nav-cta { background: #0A5C5A; color: white; padding: 0.6rem 1.4rem; border-radius: 50px; text-decoration: none; font-weight: 600; font-size: 0.9rem; }
+
+/* ==========================================================================
+   2. KONTAK LAYOUT (MINIMALIST MODERN)
+   ========================================================================= */
+.kontak-wrapper { padding: 4rem 0; }
+.container { max-width: 1000px; margin: 0 auto; padding: 0 2rem; }
+
+.kontak-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+}
+
+.kontak-info h1 { font-size: 3rem; color: #0A5C5A; margin-bottom: 1.5rem; }
+.info-item { margin-top: 2rem; }
+.info-item h3 { color: #2EC4B6; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 2px; }
+
+/* Form Styling */
+.kontak-form { display: flex; flex-direction: column; gap: 1.5rem; }
+.kontak-form input, .kontak-form textarea {
+    width: 100%;
+    padding: 1rem;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    font-size: 1rem;
+    outline: none;
+    transition: 0.3s;
+}
+.kontak-form input:focus, .kontak-form textarea:focus { border-color: #2EC4B6; }
+
+.btn-submit {
+    background: #0A5C5A;
+    color: white;
+    padding: 1rem;
+    border: none;
+    border-radius: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.btn-submit:hover { background: #2EC4B6; }
+
+/* Responsif */
+@media (max-width: 768px) {
+    .kontak-grid { grid-template-columns: 1fr; gap: 3rem; }
+}

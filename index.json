@@ -1,0 +1,30 @@
+{
+  "artikel_sorotan": [
+    {
+      "id": 1,
+      "judul": "Pentingnya Gizi Seimbang untuk Remaja Aktif",
+      "kategori": "Nutrisi",
+      "cuplikan": "Masa remaja adalah masa pertumbuhan yang pesat. Yuk, cari tahu kombinasi karbohidrat, protein, dan serat yang pas untuk porsi makan harianmu!"
+    },
+    {
+      "id": 2,
+      "judul": "5 Tips Mudah Memulai Diet Sehat Tanpa Menyiksa",
+      "kategori": "Diet",
+      "cuplikan": "Diet bukan berarti tidak makan, melainkan mengatur pola dan porsi makan yang seimbang. Simak panduan lengkapnya di sini."
+    }
+  ],
+  "testimoni_pengguna": [
+    {
+      "nama": "Rian Saputra",
+      "status": "Pelajar SMA",
+      "ulasan": "Lewat Docfy.point, saya jadi tahu kalau berat badan saya kurang ideal setelah cek di kalkulator BMI. Konsultasinya ramah banget buat kantong pelajar!",
+      "rating": 5
+    },
+    {
+      "nama": "Siti Aminah",
+      "status": "Orang Tua Muda",
+      "ulasan": "Sangat terbantu untuk memantau menu bekal harian anak sekolah menggunakan panduan porsi dari Docfy Lunch Box.",
+      "rating": 5
+    }
+  ]
+}

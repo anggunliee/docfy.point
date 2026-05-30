@@ -1,0 +1,160 @@
+/* ==========================================================================
+   ARTIKEL GIZI - CSS STYLE
+   ========================================================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+body {
+    background-color: #F4F8F8;
+    color: #1E293B;
+    line-height: 1.6;
+}
+
+/* NAVBAR */
+.navbar {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(15px);
+    padding: 1.2rem 0;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo { font-size: 1.6rem; font-weight: 800; color: #0A5C5A; text-decoration: none; }
+.logo span { color: #2EC4B6; }
+
+.nav-links { display: flex; list-style: none; gap: 2rem; }
+.nav-links a { text-decoration: none; color: #64748B; font-weight: 500; font-size: 0.95rem; transition: 0.3s; }
+.nav-links a:hover, .nav-links a.active { color: #0A5C5A; font-weight: 700; }
+
+.btn-nav-cta {
+    background: #0A5C5A;
+    color: white;
+    padding: 0.6rem 1.4rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+/* ARTIKEL LAYOUT */
+.article-wrapper {
+    max-width: 1100px;
+    margin: 4rem auto;
+    padding: 0 2rem;
+}
+
+.article-header {
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.article-header h1 {
+    font-size: 3rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+}
+
+.article-header h1 span { color: #2EC4B6; }
+
+/* GRID RESPONSIVE */
+.article-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2.5rem;
+}
+
+/* CARD STYLING - EFEK GLASS & HOVER */
+.article-card {
+    background: white;
+    border-radius: 25px;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    border: 1px solid rgba(0,0,0,0.03);
+}
+
+.article-card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 20px 40px rgba(46, 196, 182, 0.2);
+}
+
+/* IMAGE CONTAINER */
+.img-container {
+    position: relative;
+    height: 220px;
+    overflow: hidden;
+}
+
+.img-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.article-card:hover img {
+    transform: scale(1.1);
+}
+
+/* BADGE KATEGORI */
+.badge {
+    position: absolute;
+    top: 1.2rem;
+    left: 1.2rem;
+    background: #2EC4B6;
+    color: white;
+    padding: 0.4rem 1.1rem;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* CONTENT CARD */
+.card-content { padding: 1.8rem; }
+
+.card-content h3 {
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+    color: #0A5C5A;
+    line-height: 1.4;
+}
+
+.card-content p {
+    font-size: 0.95rem;
+    color: #64748B;
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+}
+
+.read-more {
+    color: #0A5C5A;
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.95rem;
+    transition: 0.3s;
+}
+
+.read-more:hover {
+    gap: 0.8rem;
+    color: #2EC4B6;
+}

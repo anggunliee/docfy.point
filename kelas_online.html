@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelas Online - Docfy.point</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <link rel="stylesheet" href="kelas_online.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">Docfy<span>.point</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="konsultasi_gizi.html">Konsultasi Gizi</a></li>
+                <li><a href="kalkulator_bmi.html">Kalkulator BMI</a></li>
+                <li><a href="artikel_gizi.html">Artikel</a></li>
+                <li><a href="kelas_online.html" class="active">Kelas Online</a></li>
+                <li><a href="kontak.html">Kontak</a></li>
+            </ul>
+            <a href="konsultasi_gizi.html" class="btn-nav-cta">Mulai Konsultasi</a>
+        </div>
+    </nav>
+
+    <header class="hero-kelas">
+        <div class="container">
+            <h1>Pilihan Kelas <span>Eksklusif</span></h1>
+            <p>Transformasi hidup sehat dimulai dari sini.</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="kelas-grid" id="kelas-container">
+            </div>
+    </main>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ 
+            duration: 1000, 
+            once: true,
+            offset: 100 
+        });
+    </script>
+    <script src="kelas_online.js"></script>
+</body>
+</html>

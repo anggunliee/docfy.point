@@ -1,0 +1,12 @@
+{
+  "info_kontak": {
+    "email": "hello@docfy.point",
+    "lokasi": "Banyuwangi, Jawa Timur, Indonesia",
+    "telepon": "+62 812-3456-7890",
+    "jam_operasional": "Senin - Jumat, 09:00 - 17:00"
+  },
+  "social_media": {
+    "instagram": "@docfy.point",
+    "linkedin": "Docfy Point"
+  }
+}

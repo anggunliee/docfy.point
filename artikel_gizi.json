@@ -1,0 +1,34 @@
+{
+  "daftar_artikel": [
+    {
+      "kategori": "Tips Diet",
+      "judul": "Rahasia Porsi Makan Ideal dengan Metode Piring",
+      "deskripsi": "Temukan cara mudah mengatur komposisi nutrisi di setiap waktu makan Anda tanpa harus ribet menghitung kalori.",
+      "gambar": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "kategori": "Nutrisi Remaja",
+      "judul": "Superfood Lokal untuk Kulit Bersinar",
+      "deskripsi": "Skincare terbaik datang dari apa yang kamu makan. Berikut daftar makanan lokal yang bantu cegah jerawat dari dalam.",
+      "gambar": "https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "kategori": "Tips Diet",
+      "judul": "Camilan Sehat: Solusi Lapar di Jam Kritis",
+      "deskripsi": "Sering lapar di antara jam makan siang dan malam? Jangan asal pilih gorengan. Berikut rekomendasi camilan rendah kalori.",
+      "gambar": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "kategori": "Edukasi Gizi",
+      "judul": "Sarapan: Apakah Wajib Bagi yang Diet?",
+      "deskripsi": "Banyak mitos mengatakan sarapan adalah kunci kurus. Mari bedah fakta medisnya dari sisi metabolisme dan kebutuhan energi.",
+      "gambar": "https://images.unsplash.com/photo-1590779033100-9f60a05a013d?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "kategori": "Gaya Hidup",
+      "judul": "Kombinasi Olahraga & Nutrisi yang Tepat",
+      "deskripsi": "Ingin hasil maksimal dari latihan? Pahami timing asupan protein dan karbohidrat yang tepat sebelum dan sesudah berolahraga.",
+      "gambar": "https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=600&q=80"
+    }
+  ]
+}

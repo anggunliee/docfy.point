@@ -1,0 +1,640 @@
+/* ==========================================================================
+   1. RESET & VARIABLES (FONDASI UTAMA)
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --primary-dark: #0A5C5A;     /* Deep Teal - Elegant & Professional */
+    --primary-light: #2EC4B6;    /* Light Mint/Teal - Accent & Glow */
+    --bg-base: #FAFCFC;          /* Off-White Clean Background */
+    --card-surface: #FFFFFF;     /* Pure White Surface */
+    --text-main: #1E293B;        /* Slate Dark for Premium Typography */
+    --text-muted: #64748B;       /* Cool Gray for Subtitles */
+    --shadow-soft: 0 10px 30px rgba(10, 92, 90, 0.04);
+    --shadow-premium: 0 20px 40px rgba(10, 92, 90, 0.08);
+    --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+body {
+    background-color: var(--bg-base);
+    color: var(--text-main);
+    overflow-x: hidden;
+}
+
+/* ==========================================================================
+   2. NAVBAR STYLES (KACA & TRANSPARAN)
+   ========================================================================== */
+.navbar {
+    background-color: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(10, 92, 90, 0.06);
+    transition: var(--transition-smooth);
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1.2rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--primary-dark);
+    text-decoration: none;
+    letter-spacing: -0.5px;
+}
+
+.logo span {
+    color: var(--primary-light);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: var(--transition-smooth);
+    position: relative;
+    padding: 0.3rem 0;
+}
+
+/* Animasi Garis Bawah saat Hover Navigasi */
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--primary-dark);
+    transition: var(--transition-smooth);
+}
+
+.nav-links a:hover::after, 
+.nav-links a.active::after {
+    width: 100%;
+}
+
+.nav-links a:hover, 
+.nav-links a.active {
+    color: var(--primary-dark);
+    font-weight: 600;
+}
+
+.btn-nav-cta {
+    text-decoration: none;
+    background: linear-gradient(135deg, var(--primary-dark) 0%, #157A77 100%);
+    color: #FFFFFF;
+    padding: 0.7rem 1.4rem;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    box-shadow: 0 4px 15px rgba(10, 92, 90, 0.15);
+    transition: var(--transition-smooth);
+}
+
+.btn-nav-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(10, 92, 90, 0.25);
+}
+
+/* ==========================================================================
+   3. HERO SECTION (DINAMIS & TIDAK FLAT)
+   ========================================================================== */
+.hero-section {
+    padding: 5rem 2rem 7rem 2rem;
+    position: relative;
+}
+
+.hero-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+.badge {
+    background-color: rgba(46, 196, 182, 0.1);
+    color: var(--primary-dark);
+    padding: 0.6rem 1.2rem;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    display: inline-block;
+    margin-bottom: 1.5rem;
+    border: 1px solid rgba(46, 196, 182, 0.2);
+}
+
+.hero-content h1 {
+    font-size: 3.5rem;
+    font-weight: 800;
+    line-height: 1.15;
+    color: var(--primary-dark);
+    margin-bottom: 1.5rem;
+    letter-spacing: -1px;
+}
+
+.hero-content h1 span {
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-light) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-content p {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: var(--text-muted);
+    margin-bottom: 2.5rem;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 1.2rem;
+}
+
+.btn-primary {
+    text-decoration: none;
+    background: linear-gradient(135deg, var(--primary-light) 0%, #22B0A3 100%);
+    color: #FFFFFF;
+    padding: 1rem 2.2rem;
+    border-radius: 12px;
+    font-weight: 600;
+    box-shadow: 0 10px 20px rgba(46, 196, 182, 0.25);
+    transition: var(--transition-smooth);
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px rgba(46, 196, 182, 0.4);
+}
+
+.btn-secondary {
+    text-decoration: none;
+    background-color: transparent;
+    color: var(--primary-dark);
+    padding: 1rem 2.2rem;
+    border-radius: 12px;
+    font-weight: 600;
+    border: 2px solid var(--primary-dark);
+    transition: var(--transition-smooth);
+}
+
+.btn-secondary:hover {
+    background-color: rgba(10, 92, 90, 0.04);
+    transform: translateY(-3px);
+}
+
+/* Placeholder Desain Hero Visual (Elegan & Floating) */
+.image-wrapper {
+    position: relative;
+    width: 100%;
+    height: 440px;
+    background: linear-gradient(135deg, rgba(10, 92, 90, 0.05) 0%, rgba(46, 196, 182, 0.05) 100%);
+    border-radius: 30px;
+    border: 1px solid rgba(10, 92, 90, 0.1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-img {
+    max-width: 80%;
+    max-height: 80%;
+    object-fit: contain;
+    opacity: 0.7; /* Biar teks placeholder bawaan browser keliatan sebelum diganti gambar asli */
+}
+
+/* Kartu Mengambang yang Bikin Gak Flat */
+.floating-card {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 16px;
+    padding: 1rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    box-shadow: var(--shadow-premium);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(10px);
+    animation: floatAnimation 4s ease-in-out infinite;
+}
+
+.card-1 {
+    top: 15%;
+    left: -10%;
+}
+
+.card-2 {
+    bottom: 15%;
+    right: -5%;
+    animation-delay: 2s;
+}
+
+.floating-card .icon {
+    font-size: 1.8rem;
+}
+
+.floating-card h4 {
+    font-size: 0.95rem;
+    color: var(--primary-dark);
+    font-weight: 700;
+}
+
+.floating-card p {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+@keyframes floatAnimation {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+/* ==========================================================================
+   4. SERVICES SECTION (KARTU GLOW EFFECT)
+   ========================================================================== */
+.services-section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 6rem 2rem;
+}
+
+.section-header {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 4rem auto;
+}
+
+.section-header span {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--primary-light);
+    letter-spacing: 2px;
+}
+
+.section-header h2 {
+    font-size: 2.4rem;
+    color: var(--primary-dark);
+    margin: 0.5rem 0 1rem 0;
+    font-weight: 800;
+}
+
+.section-header p {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    line-height: 1.6;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.5rem;
+}
+
+.service-card {
+    background-color: var(--card-surface);
+    padding: 3.5rem 2.5rem;
+    border-radius: 20px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+    border: 1px solid rgba(10, 92, 90, 0.03);
+    transition: var(--transition-smooth);
+}
+
+/* Efek Sinar Halus di Belakang Kartu */
+.card-bg-glow {
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(46,196,182,0.06) 0%, transparent 60%);
+    opacity: 0;
+    transition: var(--transition-smooth);
+    pointer-events: none;
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-premium);
+    border-color: rgba(46, 196, 182, 0.2);
+}
+
+.service-card:hover .card-bg-glow {
+    opacity: 1;
+}
+
+.service-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.service-card h3 {
+    font-size: 1.35rem;
+    color: var(--primary-dark);
+    margin-bottom: 1rem;
+    font-weight: 700;
+}
+
+.service-card p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+}
+
+.card-link {
+    text-decoration: none;
+    color: var(--primary-dark);
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: var(--transition-smooth);
+}
+
+.service-card:hover .card-link {
+    color: var(--primary-light);
+    padding-left: 5px;
+}
+
+/* ==========================================================================
+   5. INTERACTIVE TRACKER SECTION (DESAIN ASIMETRIS)
+   ========================================================================== */
+.tracker-section {
+    background: linear-gradient(135deg, var(--primary-dark) 0%, #063D3B 100%);
+    padding: 5rem 2rem;
+    margin: 4rem 0;
+    position: relative;
+}
+
+.tracker-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+.tracker-info span {
+    color: var(--primary-light);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.tracker-info h2 {
+    color: #FFFFFF;
+    font-size: 2.2rem;
+    font-weight: 800;
+    margin: 0.5rem 0 1rem 0;
+}
+
+.tracker-info p {
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 1.05rem;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+}
+
+.water-progress-box {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(5px);
+    padding: 1.5rem;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #FFFFFF;
+}
+
+.progress-bar-container {
+    width: 100%;
+    height: 12px;
+    background-color: rgba(255, 255, 255, 0.15);
+    border-radius: 50px;
+    margin: 0.8rem 0;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary-light) 0%, #6EE7B7 100%);
+    border-radius: 50px;
+    transition: width 0.5s ease;
+}
+
+.tracker-action-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.btn-water {
+    width: 100%;
+    background-color: #FFFFFF;
+    color: var(--primary-dark);
+    border: none;
+    padding: 1.2rem;
+    border-radius: 16px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.8rem;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    transition: var(--transition-smooth);
+}
+
+.btn-water:hover {
+    transform: scale(1.03);
+    box-shadow: 0 15px 30px rgba(46, 196, 182, 0.3);
+}
+
+.btn-water:active {
+    transform: scale(0.98);
+}
+
+.glass-icon {
+    font-size: 1.4rem;
+}
+
+.btn-reset {
+    background-color: transparent;
+    color: rgba(255, 255, 255, 0.6);
+    border: none;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: var(--transition-smooth);
+}
+
+.btn-reset:hover {
+    color: #FFFFFF;
+    text-decoration: underline;
+}
+
+/* ==========================================================================
+   6. PRODUCTS SECTION (KATALOG PREMIUM)
+   ========================================================================== */
+.products-section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 6rem 2rem 8rem 2rem;
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.5rem;
+}
+
+.product-card {
+    background-color: var(--card-surface);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+    border: 1px solid rgba(10, 92, 90, 0.04);
+    position: relative;
+    transition: var(--transition-smooth);
+}
+
+.product-badge {
+    position: absolute;
+    top: 1.2rem;
+    left: 1.2rem;
+    background-color: var(--primary-dark);
+    color: #FFFFFF;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.4rem 0.9rem;
+    border-radius: 50px;
+    z-index: 10;
+}
+
+.product-image-box {
+    width: 100%;
+    height: 250px;
+    background: linear-gradient(135deg, #FAFCFC 0%, #F1F5F5 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-bottom: 1px solid rgba(10, 92, 90, 0.04);
+}
+
+.product-img {
+    max-width: 60%;
+    max-height: 60%;
+    object-fit: contain;
+    opacity: 0.6; /* Penanda gambar sebelum diganti gambar asli */
+}
+
+.product-info {
+    padding: 2rem;
+}
+
+.product-info h3 {
+    font-size: 1.3rem;
+    color: var(--primary-dark);
+    margin-bottom: 0.6rem;
+    font-weight: 700;
+}
+
+.product-info p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+    height: 70px; /* Menyamakan tinggi teks agar rapi */
+}
+
+.btn-buy {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    background-color: rgba(10, 92, 90, 0.05);
+    color: var(--primary-dark);
+    padding: 0.9rem;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    transition: var(--transition-smooth);
+}
+
+.product-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-premium);
+}
+
+.product-card:hover .btn-buy {
+    background: linear-gradient(135deg, var(--primary-dark) 0%, #157A77 100%);
+    color: #FFFFFF;
+    box-shadow: 0 10px 20px rgba(10, 92, 90, 0.15);
+}
+
+/* ==========================================================================
+   7. FOOTER SECTION
+   ========================================================================== */
+.footer {
+    background-color: var(--card-surface);
+    border-top: 1px solid rgba(10, 92, 90, 0.06);
+    padding: 4rem 2rem 2rem 2rem;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.footer-brand {
+    max-width: 400px;
+    margin-bottom: 3rem;
+}
+
+.footer-brand h3 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--primary-dark);
+    margin-bottom: 1rem;
+}
+
+.footer-brand h3 span {
+    color: var(--primary-light);
+}
+
+.footer-brand p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(10, 92, 90, 0.05);
+    padding-top: 2rem;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}

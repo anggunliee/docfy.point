@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Docfy.point - Konsultasi & Edukasi Gizi Modern</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">Docfy<span>.point</span></a>
+            
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Beranda</a></li>
+                <li><a href="konsultasi_gizi.html">Konsultasi Gizi</a></li>
+                <li><a href="kalkulator_bmi.html">Kalkulator BMI</a></li>
+                <li><a href="artikel_gizi.html">Artikel</a></li>
+                <li><a href="kelas_online.html">Kelas Online</a></li>
+                <li><a href="kontak.html">Kontak</a></li>
+            </ul>
+            
+            <a href="konsultasi_gizi.html" class="btn-nav-cta">Mulai Konsultasi</a>
+        </div>
+    </nav>
+
+    <header class="hero-section">
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="badge">✨ Platform Edukasi Gizi Terpercaya</div>
+                <h1>Langkah Nyata Menuju <span>Gaya Hidup Sehat</span></h1>
+                <p>Dapatkan kemudahan layanan konsultasi gizi, diet, dan pola hidup sehat secara praktis tanpa harus datang ke klinik. Mulai perjalanan sehatmu bersama Docfy.point hari ini!</p>
+                
+                <div class="hero-actions">
+                    <a href="konsultasi_gizi.html" class="btn-primary">Konsultasi Sekarang</a>
+                    <a href="#produk-pendukung" class="btn-secondary">Lihat Produk Sehat</a>
+                </div>
+            </div>
+            
+            <div class="hero-visual">
+                <div class="image-wrapper">
+                    <img src="placeholder-hero.png" alt="Visual Dokumentasi Kesehatan Docfy.point" class="hero-img">
+                    <div class="floating-card card-1">
+                        <span class="icon">🍏</span>
+                        <div>
+                            <h4>Pola Makan Teratur</h4>
+                            <p>Gizi Seimbang</p>
+                        </div>
+                    </div>
+                    <div class="floating-card card-2">
+                        <span class="icon">📈</span>
+                        <div>
+                            <h4>Ideal Status</h4>
+                            <p>Pantau BMI Anda</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="services-section">
+        <div class="section-header">
+            <span>LAYANAN UTAMA</span>
+            <h2>Solusi Kesehatan Digital Anda</h2>
+            <p>Fitur interaktif yang dirancang khusus untuk membantu mengelola nutrisi dan berat badan secara mandiri.</p>
+        </div>
+        
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="card-bg-glow"></div>
+                <div class="service-icon">💬</div>
+                <h3>Konsultasi Gizi & Diet</h3>
+                <p>Diskusikan pola makan, rekomendasi diet personal, dan kebutuhan tubuh harian Anda secara online privat.</p>
+                <a href="konsultasi_gizi.html" class="card-link">Konsultasi &rarr;</a>
+            </div>
+
+            <div class="service-card">
+                <div class="card-bg-glow"></div>
+                <div class="service-icon">🧮</div>
+                <h3>Kalkulator BMI Interaktif</h3>
+                <p>Skrining berat badan ideal dengan cepat untuk mengetahui apakah kondisi tubuh Anda sudah seimbang.</p>
+                <a href="kalkulator_bmi.html" class="card-link">Cek Berat Badan &rarr;</a>
+            </div>
+
+            <div class="service-card">
+                <div class="card-bg-glow"></div>
+                <div class="service-icon">🎓</div>
+                <h3>Kelas Online Premium</h3>
+                <p>Ikuti edukasi interaktif tentang cara menerapkan pola hidup sehat dengan pilihan paket yang bersahabat.</p>
+                <a href="kelas_online.html" class="card-link">Lihat Kelas &rarr;</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="tracker-section">
+        <div class="tracker-container">
+            <div class="tracker-info">
+                <span>FITUR HIDRASI INTERAKTIF</span>
+                <h2>Sudahkah Anda Minum Air Cukup Hari Ini?</h2>
+                <p>Gunakan pengingat instan ini untuk menjaga kecukupan cairan tubuh. Cukup klik ikon gelas setiap kali Anda selesai meminum air bersih.</p>
+                <div class="water-progress-box">
+                    <p>Target Harian: <strong>2000 ml</strong></p>
+                    <div class="progress-bar-container">
+                        <div id="water-progress" class="progress-bar" style="width: 0%;"></div>
+                    </div>
+                    <p id="water-status">Tercatat: 0 ml (0%)</p>
+                </div>
+            </div>
+            <div class="tracker-action-box">
+                <button id="btn-add-water" class="btn-water">
+                    <span class="glass-icon">💧</span>
+                    <span>Tambah 1 Gelas (250ml)</span>
+                </button>
+                <button id="btn-reset-water" class="btn-reset">Reset</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="produk-pendukung" class="products-section">
+        <div class="section-header">
+            <span>PRODUK PREMIUM</span>
+            <h2>Pendukung Gaya Hidup Sehat</h2>
+            <p>Kombinasi layanan digital dengan merchandise fisik kustom untuk mendukung konsistensi diet harian Anda.</p>
+        </div>
+
+        <div class="products-grid">
+            <div class="product-card">
+                <div class="product-badge">Food Grade</div>
+                <div class="product-image-box">
+                    <img src="placeholder-lunchbox.png" alt="Docfy Lunch Box" class="product-img">
+                </div>
+                <div class="product-info">
+                    <h3>Docfy Lunch Box</h3>
+                    <p>Kotak makan premium berbahan Polypropylene (PP) tahan panas untuk menjaga porsi makan seimbang Anda.</p>
+                    <a href="kontak.html" class="btn-buy">Pesan Produk</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-badge">BPA Free</div>
+                <div class="product-image-box">
+                    <img src="placeholder-tumbler.png" alt="Docfy Tumbler" class="product-img">
+                </div>
+                <div class="product-info">
+                    <h3>Docfy Eco Tumbler</h3>
+                    <p>Tumbler stainless steel berkapasitas 600 ml, ringan, kuat, dan aman untuk menjaga hidrasi harian.</p>
+                    <a href="kontak.html" class="btn-buy">Pesan Produk</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-badge">Edukasi</div>
+                <div class="product-image-box">
+                    <img src="placeholder-buku.png" alt="Buku Panduan Gizi" class="product-img">
+                </div>
+                <div class="product-info">
+                    <h3>Buku Panduan Gizi & Diet</h3>
+                    <p>Panduan lengkap contoh menu harian, tabel kalori, dan tips praktis hidup sehat menggunakan kertas ramah lingkungan.</p>
+                    <a href="kontak.html" class="btn-buy">Pesan Produk</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <h3>Docfy<span>.point</span></h3>
+                <p>Platform edukasi dan konsultasi gizi online yang mudah diakses, ramah pelajar, dan terpercaya.</p>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Docfy.point. Semua Hak Cipta Dilindungi. Anggun Prasetya Azzahra Cantik Manis Lucu.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="index.js"></script>
+</body>
+</html>

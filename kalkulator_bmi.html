@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator BMI - Docfy.point</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="kalkulator_bmi.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">Docfy<span>.point</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="konsultasi_gizi.html">Konsultasi Gizi</a></li>
+                <li><a href="kalkulator_bmi.html" class="active">Kalkulator BMI</a></li>
+                <li><a href="artikel_gizi.html">Artikel</a></li>
+                <li><a href="kelas_online.html">Kelas Online</a></li>
+                <li><a href="kontak.html">Kontak</a></li>
+            </ul>
+            <a href="konsultasi_gizi.html" class="btn-nav-cta">Mulai Konsultasi</a>
+        </div>
+    </nav>
+
+    <main class="bmi-wrapper">
+        
+        <div class="bmi-header">
+            <span class="badge-fit">Fitur Edukasi Gizi</span>
+            <h1>Cek <span>Kesehatanmu</span> Yuk!</h1>
+            <p>Masukkan data tubuhmu untuk mengetahui indeks massa tubuh dan rekomendasi kalori harian secara instan.</p>
+        </div>
+
+        <div class="bmi-container">
+            
+            <div class="bmi-form-box">
+                <div class="form-title-group">
+                    <span class="icon-title">📝</span>
+                    <h3>Isi Data Tubuh</h3>
+                </div>
+                
+                <form id="bmi-form">
+                    <div class="input-group">
+                        <label>Jenis Kelamin</label>
+                        <div class="gender-selection">
+                            <label class="gender-option">
+                                <input type="radio" name="gender" value="laki-laki" checked>
+                                <div class="gender-card">
+                                    <span class="gender-icon">🙋‍♂️</span>
+                                    <span>Laki-Laki</span>
+                                </div>
+                            </label>
+                            <label class="gender-option">
+                                <input type="radio" name="gender" value="perempuan">
+                                <div class="gender-card">
+                                    <span class="gender-icon">🙋‍♀️</span>
+                                    <span>Perempuan</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="input-row">
+                        <div class="input-item">
+                            <label for="berat">Berat Badan</label>
+                            <div class="input-with-unit">
+                                <input type="number" id="berat" placeholder="00" min="10" max="300" required>
+                                <span class="unit-tag">kg</span>
+                            </div>
+                        </div>
+                        <div class="input-item">
+                            <label for="tinggi">Tinggi Badan</label>
+                            <div class="input-with-unit">
+                                <input type="number" id="tinggi" placeholder="000" min="50" max="250" required>
+                                <span class="unit-tag">cm</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="input-item">
+                        <label for="usia">Usia Anda</label>
+                        <div class="input-with-unit">
+                            <input type="number" id="usia" placeholder="Contoh: 17" min="1" max="100" required>
+                            <span class="unit-tag">Tahun</span>
+                        </div>
+                    </div>
+
+                    <div class="input-item">
+                        <label for="aktivitas">Tingkat Aktivitas Fisik</label>
+                        <div class="select-custom-wrapper">
+                            <select id="aktivitas">
+                                <option value="1.2">🛋️ Jarang Olahraga (Sedentary)</option>
+                                <option value="1.375">🏃‍♂️ Olahraga Ringan (1-3 hari/minggu)</option>
+                                <option value="1.55">🚴‍♂️ Olahraga Sedang (3-5 hari/minggu)</option>
+                                <option value="1.725">🏋️‍♂️ Olahraga Berat (6-7 hari/minggu)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-hitung">
+                        <span>Mulai Hitung Gizi</span>
+                        <span class="btn-arrow">✨</span>
+                    </button>
+                </form>
+            </div>
+
+            <div id="result-container" class="bmi-result-box hidden">
+                <div class="result-card">
+                    <div class="badge-status-result">Hasil Analisis</div>
+                    
+                    <div class="bmi-score">
+                        <h2 id="bmi-value">00.0</h2>
+                        <p id="bmi-status">Kategori</p>
+                    </div>
+                    
+                    <div class="calorie-info-box">
+                        <span class="icon-fire">🔥</span>
+                        <div>
+                            <p>Target Energi Harian</p>
+                            <h4 id="calorie-value">0000 kkal</h4>
+                        </div>
+                    </div>
+
+                    <div class="advice-box">
+                        <div class="doctor-badge-mini">
+                            <span class="doc-emoji">👩‍⚕️</span>
+                            <h5>Rekomendasi Medis dr. Anggun:</h5>
+                        </div>
+                        <p id="bmi-advice">Silakan jalankan simulasi perhitungan data fisik Anda untuk memunculkan instruksi gizi lengkap.</p>
+                    </div>
+
+                    <button type="button" onclick="window.location.reload()" class="btn-ulang">🔄 Hitung Ulang</button>
+                </div>
+            </div>
+
+            <div id="placeholder-container" class="bmi-result-box placeholder">
+                <div class="placeholder-content">
+                    <div class="animated-icon-box">
+                        <span class="pulse-ring"></span>
+                        <div class="icon-inside">📊</div>
+                    </div>
+                    <h4>Menunggu Data Tubuhmu...</h4>
+                    <p>Hasil kalkulasi indeks massa tubuh ($BMI$) serta analisis kebutuhan kalori makro harian Anda akan otomatis muncul di panel ini setelah menekan tombol di sebelah kiri.</p>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="kalkulator_bmi.js"></script>
+</body>
+</html>

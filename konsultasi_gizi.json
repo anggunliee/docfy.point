@@ -1,0 +1,28 @@
+{
+  "daftar_konsultan": [
+    {
+      "id": 1,
+      "nama": "dr. Anggun Prasetya Azzahra, Sp.GK",
+      "avatar": "dokter-anggun.png",
+      "spesialisasi": "Spesialis Gizi Klinik",
+      "pesan_salam": "Halo! Saya dr. Anggun. Terima kasih telah menghubungi Docfy.point. Ada yang bisa saya bantu terkait program gizi sehat, pengaturan porsi makan, atau kebutuhan nutrisi harian Anda hari ini?",
+      "jawaban_otomatis": {
+        "diet": "Untuk program diet sehat (terutama remaja), kuncinya bukan memotong waktu makan, melainkan mengatur defisit kalori seimbang. Pastikan komposisi piring Anda memenuhi prinsip gizi seimbang: karbohidrat kompleks, protein tinggi untuk otot, dan serat dari sayuran.",
+        "produk_lunchbox": "Sangat disarankan menggunakan Docfy Lunch Box untuk mengontrol porsi makan harian Anda. Anda bisa membagi wadah tersebut: 50% untuk sayur dan buah, 25% untuk karbohidrat (nasi/kentang), dan 25% untuk protein (lauk-pauk). Ini adalah metode piring makan gizi seimbang yang ideal.",
+        "produk_tumbler": "Kebutuhan cairan harian rata-rata adalah 2000 ml atau sekitar 8 gelas. Membawa Docfy Eco Tumbler kemana pun Anda pergi sangat efektif membantu kedisiplinan hidrasi agar metabolisme tubuh tetap berjalan optimal saat melakukan program diet."
+      }
+    },
+    {
+      "id": 2,
+      "nama": "Nutr. Bagas Mahendra, S.Gz",
+      "avatar": "👨‍⚕️",
+      "spesialisasi": "Ahli Nutrisi & Olahraga",
+      "pesan_salam": "Halo, salam sehat! Saya Bagas, konsultan nutrisi olahraga Anda. Mari diskusikan pola makan yang tepat untuk mendukung aktivitas fisik atau olahraga harian Anda.",
+      "jawaban_otomatis": {
+        "diet": "Jika Anda aktif berolahraga, diet yang fokus pada penurunan berat badan harus tetap menjaga asupan protein yang cukup agar massa otot tidak menyusut. Imbangi dengan karbohidrat sebelum latihan sebagai sumber energi utama.",
+        "produk_lunchbox": "Docfy Lunch Box sangat membantu untuk membawa bekal bekal nutrisi tinggi protein (seperti dada ayam atau tahu-tempe) langsung ke tempat latihan atau sekolah, menjaga Anda dari camilan sembarangan di luar.",
+        "produk_tumbler": "Hidrasi saat berolahraga sangat krusial. Pastikan untuk meminum air sebelum, saat, dan sesudah berolahraga menggunakan tumbler pribadi Anda guna mencegah dehidrasi akut yang bisa menurunkan performa fisik."
+      }
+    }
+  ]
+}
